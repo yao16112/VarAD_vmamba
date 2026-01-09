@@ -15,11 +15,10 @@ from .anomaly_mamba import AnomalyMamba
 class AnomalyMambaTrainer(nn.Module):
     def __init__(
             self,
-
             # tokenizer ----------------
             backbone='wide_resnet50_2',
             norm=False,
-            hierarchies=[1,2,3],
+            hierarchies=[1, 2, 3],
             # VSSM --------------------
             depths=[2, 2],
             valid_path=0,
@@ -36,13 +35,12 @@ class AnomalyMambaTrainer(nn.Module):
             learning_rate=1e-3,
             pretrained=None,
             adapter=['linear'],
-
+            use_noise_prediction=True,  # ========== 新增：控制使用哪种模式 ==========
     ):
-
         super(AnomalyMambaTrainer, self).__init__()
 
         self.device = device
-        cache_data = torch.zeros((1,3,image_size,image_size))
+        cache_data = torch.zeros((1, 3, image_size, image_size))
 
         self.model = AnomalyMamba(
             pred_next_n=pred_next_n,
@@ -59,7 +57,8 @@ class AnomalyMambaTrainer(nn.Module):
             is_proj=is_proj,
             cache_data=cache_data,
             use_path_weights=use_path_weights,
-            adapter=adapter
+            adapter=adapter,
+            use_noise_prediction=use_noise_prediction,  # ========== 传递参数 ==========
         )
         self.model.to(device)
 
@@ -80,10 +79,12 @@ class AnomalyMambaTrainer(nn.Module):
             transforms.CenterCrop(image_size),
             transforms.ToTensor()])
 
-
-
         # build the optimizer
-        self.optimizer = torch.optim.AdamW(filter(lambda p: p.requires_grad, self.model.parameters()), lr=learning_rate, betas=(0.5, 0.999))
+        self.optimizer = torch.optim.AdamW(
+            filter(lambda p: p.requires_grad, self.model.parameters()),
+            lr=learning_rate,
+            betas=(0.5, 0.999)
+        )
 
         if pretrained:
             self.load(pretrained)
@@ -104,9 +105,11 @@ class AnomalyMambaTrainer(nn.Module):
         os.makedirs(tensorboard_root, exist_ok=True)
 
         # prepare model name
-        model_name = '{:}-{:}-{:}-{:}-{:}-{:}-{:}'.format(args.dataset, args.model,
-                                                       args.image_size, args.pred_next_n,
-                                                           args.adapter, args.hierarchies, args.valid_path)
+        model_name = '{:}-{:}-{:}-{:}-{:}-{:}-{:}'.format(
+            args.dataset, args.model,
+            args.image_size, args.pred_next_n,
+            args.adapter, args.hierarchies, args.valid_path
+        )
 
         # prepare model path
         ckp_path = os.path.join(model_root, f'{model_name}-{args.category}')
@@ -130,74 +133,29 @@ class AnomalyMambaTrainer(nn.Module):
 
         return model_name, image_dir, csv_path, log_path, ckp_path, tensorboard_logger
 
-    # @staticmethod
-    # def setup_paths(args):
-    #     save_root = os.path.join(args.save_path, 'VarAD')
-    #     model_root = os.path.join(save_root, 'models')
-    #     log_root = os.path.join(save_root, 'logs')
-    #     csv_root = os.path.join(save_root, 'csvs')
-    #     image_root = os.path.join(save_root, 'images')
-    #     tensorboard_root = os.path.join(save_root, 'tensorboard')
-    #
-    #     os.makedirs(model_root, exist_ok=True)
-    #     os.makedirs(log_root, exist_ok=True)
-    #     os.makedirs(csv_root, exist_ok=True)
-    #     os.makedirs(image_root, exist_ok=True)
-    #     os.makedirs(tensorboard_root, exist_ok=True)
-    #
-    #     # prepare model name
-    #     model_name = '{:}-{:}-{:}-{:}-PROJ-{:}-{:}'.format(args.dataset, args.model,
-    #                                                    args.image_size, args.pred_next_n,
-    #                                                        args.is_proj, args.hierarchies)
-    #
-    #     # prepare model path
-    #     ckp_path = os.path.join(model_root, f'{model_name}-{args.category}')
-    #
-    #     # prepare tensorboard dir
-    #     tensorboard_dir = os.path.join(tensorboard_root, f'{model_name}')
-    #     if os.path.exists(tensorboard_dir):
-    #         import shutil
-    #         shutil.rmtree(tensorboard_dir)
-    #     tensorboard_logger = SummaryWriter(log_dir=tensorboard_dir)
-    #
-    #     # prepare csv path
-    #     csv_path = os.path.join(csv_root, f'{model_name}.csv')
-    #
-    #     # prepare image path
-    #     image_dir = os.path.join(image_root, f'{model_name}')
-    #     os.makedirs(image_dir, exist_ok=True)
-    #
-    #     # prepare log path
-    #     log_path = os.path.join(log_root, f'{model_name}.txt')
-    #
-    #     return model_name, image_dir, csv_path, log_path, ckp_path, tensorboard_logger
-
     def save(self, path):
         self.save_dict = {}
         for param, value in self.state_dict().items():
-            # if 'frozen_tokenizer' in param:
-            #     continue
             self.save_dict[param] = value
-
         torch.save(self.save_dict, path)
 
     def load(self, path):
         self.load_state_dict(torch.load(path, map_location=self.device), strict=False)
 
+    # ========== 修改：train_epoch ==========
     def train_epoch(self, loader):
         self.model.train()
         loss_list = []
+
         for idx, items in enumerate(loader):
             data = items['img']
             data = data.to(self.device)
 
-            # ==========================================
-            # 修改点：接收 gt_masks 和 pred_masks
-            # ==========================================
-            gt_masks, pred_masks = self.model(data)
+            # 前向传播（自动适配两种模式）
+            outputs = self.model(data)
 
-            # 计算 Segmentation Loss
-            loss = self.model.cal_loss(gt_masks, pred_masks)
+            # 计算损失（自动适配两种模式）
+            loss = self.model.cal_loss(outputs)
 
             self.optimizer.zero_grad()
             loss.backward()
@@ -207,6 +165,7 @@ class AnomalyMambaTrainer(nn.Module):
 
         return np.mean(loss_list)
 
+    # ========== 修改：compute_fps ==========
     @torch.no_grad()
     @torch.cuda.amp.autocast()
     def compute_fps(self, dataloader):
@@ -214,33 +173,35 @@ class AnomalyMambaTrainer(nn.Module):
         global_image = None
         for indx, items in enumerate(dataloader):
             image = items['img'].to(self.device)
-            # 修改：返回值适配
-            gt_masks, pred_masks = self.model(image)
-            # 修改：cal_am 适配
-            anomaly_map = self.model.cal_am(gt_masks, pred_masks)
+            outputs = self.model(image)
+            anomaly_map = self.model.cal_am(outputs)
             global_image = image
 
         global_image = global_image[0:1, :, :, :]
         time_begin = time.time()
         image_number = 0
+
         for _ in range(100):
-            # pixel level
-            patch_embed, predict_embed = self.model(global_image)
-            anomaly_map = self.model.cal_am(patch_embed, predict_embed)
+            outputs = self.model(global_image)
+            anomaly_map = self.model.cal_am(outputs)
             image_number += global_image.shape[0]
 
         time_end = time.time()
+
         from thop import profile
-        flops, params = profile(self.model, (global_image, ))
-        print('flops: %.2f M, oarams: %.2f M'%(flops/1000000.0, params/1000000.0))
+        flops, params = profile(self.model, (global_image,))
+        print('flops: %.2f M, params: %.2f M' % (flops / 1000000.0, params / 1000000.0))
+
         fps = image_number / (time_end - time_begin)
         return fps
 
+    # ========== 修改：evaluation ==========
     @torch.no_grad()
     def evaluation(self, dataloader, obj_list, save_fig, save_fig_dir=None, cal_pro=False, by_specie=False):
         self.model.eval()
         results = {}
-        # ... (初始化代码不变) ...
+
+        # 初始化结果字典
         results['cls_names'] = []
         results['imgs_gts'] = []
         results['anomaly_scores'] = []
@@ -251,11 +212,13 @@ class AnomalyMambaTrainer(nn.Module):
         results['specie_name'] = []
 
         image_indx = 0
+
         for indx, items in enumerate(dataloader):
-            # ... (元数据提取代码不变) ...
+            # 提取元数据
             path = items['img_path']
             specie_name = items['specie_name']
             cls_name = items['cls_name']
+
             for _cls_name, _specie_name in zip(cls_name, specie_name):
                 image_indx += 1
                 results['names'].append('{:}-{:}-{:03d}'.format(_cls_name, _specie_name, image_indx))
@@ -266,6 +229,7 @@ class AnomalyMambaTrainer(nn.Module):
 
             for _gt_mask in gt_mask:
                 results['imgs_masks'].append(_gt_mask.squeeze(0).numpy())
+
             is_anomaly = np.array(items['anomaly'])
             for _is_anomaly in is_anomaly:
                 results['imgs_gts'].append(_is_anomaly)
@@ -279,15 +243,11 @@ class AnomalyMambaTrainer(nn.Module):
             cls_name = items['cls_name']
             results['cls_names'].extend(cls_name)
 
-            # ==========================================
-            # 修改点：推理逻辑
-            # ==========================================
-            # 模型现在返回 (gt_list, pred_list)
-            # 推理时 gt_list 全是 0，我们只需要 pred_list
-            _, pred_masks = self.model(image)
+            # ========== 推理（自动适配两种模式）==========
+            outputs = self.model(image)
 
-            # 直接通过预测的 Mask 生成异常图
-            anomaly_map = self.model.cal_am(None, pred_masks)
+            # 生成异常图（自动适配两种模式）
+            anomaly_map = self.model.cal_am(outputs)
 
             anomaly_score = [np.max(s) for s in anomaly_map]
 
@@ -303,7 +263,8 @@ class AnomalyMambaTrainer(nn.Module):
                 results['imgs'],
                 {'mamba': results['anomaly_maps']},
                 results['imgs_masks'],
-                save_fig_dir,norm_by_sample=True
+                save_fig_dir,
+                norm_by_sample=True
             )
 
         # metrics
@@ -327,12 +288,11 @@ class AnomalyMambaTrainer(nn.Module):
                     if specie == 'good':
                         continue
                     else:
-                        metric = calculate_metric(results,obj, cal_pro, by_specie, specie)
+                        metric = calculate_metric(results, obj, cal_pro, by_specie, specie)
                         obj_full_name = f'{obj}-{specie}'
                         metric_dict[obj_full_name] = metric
             else:
                 metric = calculate_metric(results, obj, cal_pro)
-                # metric = calculate_metric(results, obj, True)
                 obj_full_name = f'{obj}'
                 metric_dict[obj_full_name] = metric
 

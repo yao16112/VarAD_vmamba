@@ -4,7 +4,7 @@ from torch import nn
 from torch.nn import functional as F
 from scipy.ndimage import gaussian_filter
 
-# 请确保这些模块在你原本的项目路径下能被正确引用
+# 导入模块
 from .vssm import VSSM
 from .vision_tokenizer import VisionTokenizer
 from .dino_vision_tokenizer import VisionTokenizer as DINOVisionTokenizer
@@ -34,11 +34,10 @@ class TverskyLoss(nn.Module):
 class SegLoss(nn.Module):
     def __init__(self):
         super().__init__()
-        # alpha=0.7: 抑制背景误报
         self.tversky = TverskyLoss(alpha=0.7, beta=0.3)
 
     def forward(self, pred, target):
-        # 1. Focal Loss (50.0): 强力拉升缺陷亮度，解决"全蓝"的核心
+        # 1. Focal Loss
         pos_weight = torch.tensor([50.0], device=pred.device)
         bce = F.binary_cross_entropy_with_logits(pred, target, reduction='none', pos_weight=pos_weight)
         pt = torch.exp(-bce)
@@ -47,8 +46,7 @@ class SegLoss(nn.Module):
         # 2. Tversky Loss
         tversky_loss = self.tversky(pred, target)
 
-        # 3. [关键修正] 加回 L1 Loss，权重 0.05
-        # 这能把 I-Auroc 救回 90% 以上，同时保持热力图清晰
+        # 3. L1 Loss
         pred_sigmoid = torch.sigmoid(pred)
         background_mask = (target == 0).float()
         bg_loss = (pred_sigmoid * background_mask).sum() / (background_mask.sum() + 1e-6)
@@ -72,15 +70,16 @@ class AnomalyMamba(nn.Module):
                  is_proj=True,
                  use_path_weights=True,
                  cache_data=None,
-                 use_noise_prediction=True,
-                 adapter=['linear']
+                 adapter=['linear'],
+                 use_noise_prediction=True,  # ========== 新增：是否使用噪声预测 ==========
                  ):
         super(AnomalyMamba, self).__init__()
 
         self.image_size = image_size
         self.norm = norm
+        self.use_noise_prediction = use_noise_prediction  # ========== 保存模式 ==========
 
-        # 初始化新的 Loss
+        # 损失函数
         self.criterion = SegLoss()
 
         # 初始化 Tokenizer (特征提取器)
@@ -95,9 +94,7 @@ class AnomalyMamba(nn.Module):
         # 预运行一次以初始化尺寸
         x = self.tokenizer(cache_data)
 
-        self.use_noise_prediction = use_noise_prediction
-
-        # ========== 修改：VSSM 初始化 ==========
+        # ========== 修改：初始化 VSSM ==========
         self.vssm = nn.ModuleList()
         n_blocks = 1
 
@@ -112,12 +109,12 @@ class AnomalyMamba(nn.Module):
                     use_pe=use_pe,
                     cache_data=x[indx],
                     use_path_weights=use_path_weights,
-                    mode='noise_prediction' if use_noise_prediction else 'normal',  # 关键修改
+                    mode='noise_prediction' if use_noise_prediction else 'normal',  # ========== 关键修改 ==========
                 ) for _ in range(n_blocks)
             ])
             self.vssm.append(vssm_temp)
 
-        # 如果不使用噪声预测，保留原有的 mask_heads
+        # ========== 如果不使用噪声预测，保留原有的 mask_heads（向后兼容）==========
         if not use_noise_prediction:
             self.mask_heads = nn.ModuleList()
             for d in dims:
@@ -126,7 +123,7 @@ class AnomalyMamba(nn.Module):
         self.lambda_spatial = lambda_spatial
 
     # ==========================================
-    # 2. 噪声注入与 Mask 生成 (核心逻辑)
+    # 2. 噪声注入与 Mask 生成 (保持不变)
     # ==========================================
     def inject_token_noise(self, x):
         if not self.training:
@@ -193,7 +190,7 @@ class AnomalyMamba(nn.Module):
 
         return x_noisy, gt_mask
 
-    # --- 噪声辅助函数 ---
+    # --- 噪声辅助函数 (保持不变) ---
     def _add_perlin_noise(self, x_noisy, x_orig, ratio):
         B, C, H, W = x_noisy.shape
         L = H * W
@@ -255,14 +252,14 @@ class AnomalyMamba(nn.Module):
         return x_new, mask
 
     # ==========================================
-    # 3. 前向传播 (Forward)
+    # 3. 前向传播 (Forward) - 修改
     # ==========================================
     def forward(self, x):
         # 1. 提取干净特征
         clean_patches = self.tokenizer(x)
 
         if self.use_noise_prediction:
-            # ===== 噪声预测模式 =====
+            # ========== 噪声预测模式 ==========
             all_pred_noise = []
             all_pred_masks = []
             all_gt_noise = []
@@ -273,7 +270,7 @@ class AnomalyMamba(nn.Module):
                     # 加噪
                     noisy_patch, gt_mask = self.inject_token_noise(clean_patch)
 
-                    # 计算真实噪声
+                    # 计算真实噪声（监督信号）
                     gt_noise = noisy_patch - clean_patch  # [B, C, H, W]
 
                     # Mamba 处理加噪特征 + 预测噪声
@@ -298,7 +295,7 @@ class AnomalyMamba(nn.Module):
             return all_pred_noise, all_pred_masks, all_gt_noise, all_gt_masks
 
         else:
-            # ===== 原有模式（保持向后兼容）=====
+            # ========== 原有模式（向后兼容）==========
             gt_masks_list = []
             pred_masks_list = []
 
@@ -312,7 +309,8 @@ class AnomalyMamba(nn.Module):
                 feat_out = self.vssm[indx](input_patch)
 
                 B, C, H, W = feat_out.shape
-                feat_permuted = feat_out.permute(0, 2, 3, 1)
+                feat_permuted = feat_out.permute(0, 2, 3, 1)  # [B, H, W, C]
+
                 logits = self.mask_heads[indx](feat_permuted)
                 pred_mask = logits.permute(0, 3, 1, 2)
 
@@ -322,14 +320,19 @@ class AnomalyMamba(nn.Module):
             return gt_masks_list, pred_masks_list
 
     # ==========================================
-    # 4. 损失计算
+    # 4. 损失计算 - 修改
     # ==========================================
     def cal_loss(self, outputs):
         """
-        自动识别输出格式
+        自动识别输出格式并计算损失
+
+        Args:
+            outputs: forward() 的返回值
+                噪声预测模式: (pred_noise_list, pred_mask_list, gt_noise_list, gt_mask_list)
+                原有模式: (gt_mask_list, pred_mask_list)
         """
         if self.use_noise_prediction:
-            # 噪声预测模式：outputs = (pred_noise, pred_masks, gt_noise, gt_masks)
+            # ========== 噪声预测模式 ==========
             pred_noise_list, pred_mask_list, gt_noise_list, gt_mask_list = outputs
 
             total_loss = 0
@@ -342,18 +345,20 @@ class AnomalyMamba(nn.Module):
                 # 2. Mask 损失（辅助任务）
                 mask_loss = self.criterion(pred_mask, gt_mask)
 
-                # 3. 稀疏性正则
+                # 3. 稀疏性正则（可选）
                 sparsity_loss = pred_noise.abs().mean()
 
+                # 4. 组合
                 total_loss += (
-                        2.0 * noise_loss +
-                        1.0 * mask_loss +
-                        0.1 * sparsity_loss
+                        2.0 * noise_loss +  # 噪声预测是主任务
+                        1.0 * mask_loss +  # Mask 预测是辅助
+                        0.1 * sparsity_loss  # 鼓励稀疏性
                 )
 
             return total_loss
+
         else:
-            # 原有模式：outputs = (gt_list, pred_list)
+            # ========== 原有模式 ==========
             gt_list, pred_list = outputs
             total_loss = 0
             for gt, pred in zip(gt_list, pred_list):
@@ -361,23 +366,31 @@ class AnomalyMamba(nn.Module):
             return total_loss
 
     # ==========================================
-    # 5. 生成异常图 (Inference)
+    # 5. 生成异常图 (Inference) - 修改
     # ==========================================
     @torch.no_grad()
     def cal_am(self, outputs):
         """
         从输出生成异常图
+
+        Args:
+            outputs: forward() 的返回值
+
+        Returns:
+            am_np_list: 异常图列表
         """
         if self.use_noise_prediction:
+            # ========== 噪声预测模式 ==========
             pred_noise_list, pred_mask_list, _, _ = outputs
 
-            # 使用噪声强度作为异常分数
             anomaly_map_list = []
+
+            # 使用噪声强度作为异常分数
             for pred_noise in pred_noise_list:
                 # 计算噪声的 L2 范数
                 noise_magnitude = pred_noise.norm(dim=1, keepdim=True)  # [B, 1, H, W]
 
-                # 上采样
+                # 上采样到原始图像尺寸
                 noise_magnitude = F.interpolate(
                     noise_magnitude,
                     size=(self.image_size, self.image_size),
@@ -385,9 +398,11 @@ class AnomalyMamba(nn.Module):
                     align_corners=False
                 )
                 anomaly_map_list.append(noise_magnitude)
+
         else:
-            # 原有模式
+            # ========== 原有模式 ==========
             _, pred_list = outputs
+
             anomaly_map_list = []
             for p in pred_list:
                 prob = torch.sigmoid(p)
@@ -403,10 +418,16 @@ class AnomalyMamba(nn.Module):
         am_np_list = []
         for i in range(am_np.shape[0]):
             am_np[i] = gaussian_filter(am_np[i], sigma=1.5)
+
+            if np.sum(np.isnan(am_np[i])) > 0:
+                print(f'error: {np.sum(np.isnan(am_np[i]))} values are NaN')
             am_np_list.append(am_np[i])
 
         return am_np_list
 
-    # 占位函数
-    def _cal_loss(self, a, b): return 0
-    def _cal_am(self, a, b): return a
+    # ========== 占位函数（向后兼容）==========
+    def _cal_loss(self, a, b):
+        return 0
+
+    def _cal_am(self, a, b):
+        return a
