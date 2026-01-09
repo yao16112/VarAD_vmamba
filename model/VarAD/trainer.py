@@ -11,7 +11,7 @@ from torch.utils.tensorboard import SummaryWriter
 from tool import calculate_metric, calculate_average_metric, plot_sample_cv2
 from .anomaly_mamba import AnomalyMamba
 
-
+#预测噪声
 class AnomalyMambaTrainer(nn.Module):
     def __init__(
             self,
