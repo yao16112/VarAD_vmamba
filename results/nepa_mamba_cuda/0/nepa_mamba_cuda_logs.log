@@ -1,0 +1,788 @@
+25-12-29 16:54:22.751 - INFO: adapter = ['linear']
+25-12-29 16:54:22.751 - INFO: batch_size = 2
+25-12-29 16:54:22.751 - INFO: cal_pro = False
+25-12-29 16:54:22.751 - INFO: category = tile
+25-12-29 16:54:22.751 - INFO: ckt_path = 
+25-12-29 16:54:22.751 - INFO: compute_fps = False
+25-12-29 16:54:22.751 - INFO: dataset = mvtec
+25-12-29 16:54:22.751 - INFO: do_train = True
+25-12-29 16:54:22.751 - INFO: epoch = 100
+25-12-29 16:54:22.751 - INFO: exp_indx = 0
+25-12-29 16:54:22.752 - INFO: hierarchies = [1, 2, 3]
+25-12-29 16:54:22.752 - INFO: image_size = 512
+25-12-29 16:54:22.752 - INFO: is_proj = True
+25-12-29 16:54:22.752 - INFO: learning_rate = 0.0005
+25-12-29 16:54:22.752 - INFO: model = nepa_mamba_cuda
+25-12-29 16:54:22.752 - INFO: pred_next_n = 256
+25-12-29 16:54:22.752 - INFO: print_freq = 1
+25-12-29 16:54:22.752 - INFO: save_fig = False
+25-12-29 16:54:22.752 - INFO: save_path = ./workspace
+25-12-29 16:54:22.752 - INFO: valid_freq = 5
+25-12-29 16:54:22.752 - INFO: valid_path = -1
+25-12-29 16:54:22.752 - INFO: Model name: nepa_mamba_cuda
+25-12-29 16:54:29.428 - INFO: epoch [1/100], loss:0.0203
+25-12-29 16:56:31.180 - INFO: adapter = ['linear']
+25-12-29 16:56:31.180 - INFO: batch_size = 2
+25-12-29 16:56:31.180 - INFO: cal_pro = False
+25-12-29 16:56:31.180 - INFO: category = tile
+25-12-29 16:56:31.180 - INFO: ckt_path = 
+25-12-29 16:56:31.180 - INFO: compute_fps = False
+25-12-29 16:56:31.180 - INFO: dataset = mvtec
+25-12-29 16:56:31.181 - INFO: do_train = True
+25-12-29 16:56:31.181 - INFO: epoch = 100
+25-12-29 16:56:31.181 - INFO: exp_indx = 0
+25-12-29 16:56:31.181 - INFO: hierarchies = [1, 2, 3]
+25-12-29 16:56:31.181 - INFO: image_size = 512
+25-12-29 16:56:31.181 - INFO: is_proj = True
+25-12-29 16:56:31.181 - INFO: learning_rate = 0.0005
+25-12-29 16:56:31.181 - INFO: model = nepa_mamba_cuda
+25-12-29 16:56:31.181 - INFO: pred_next_n = 256
+25-12-29 16:56:31.181 - INFO: print_freq = 1
+25-12-29 16:56:31.181 - INFO: save_fig = False
+25-12-29 16:56:31.181 - INFO: save_path = ./workspace
+25-12-29 16:56:31.181 - INFO: valid_freq = 5
+25-12-29 16:56:31.181 - INFO: valid_path = -1
+25-12-29 16:56:31.181 - INFO: Model name: nepa_mamba_cuda
+25-12-29 16:56:37.646 - INFO: epoch [1/100], loss:0.0203
+25-12-29 16:56:43.218 - INFO: epoch [2/100], loss:0.0020
+25-12-29 16:56:48.777 - INFO: epoch [3/100], loss:0.0011
+25-12-29 16:56:54.292 - INFO: epoch [4/100], loss:0.0008
+25-12-29 16:56:59.852 - INFO: epoch [5/100], loss:0.0007
+25-12-29 16:56:59.852 - INFO: =============================Testing ====================================
+25-12-29 17:03:36.846 - INFO: adapter = ['linear']
+25-12-29 17:03:36.847 - INFO: batch_size = 2
+25-12-29 17:03:36.847 - INFO: cal_pro = False
+25-12-29 17:03:36.847 - INFO: category = tile
+25-12-29 17:03:36.847 - INFO: ckt_path = 
+25-12-29 17:03:36.847 - INFO: compute_fps = False
+25-12-29 17:03:36.847 - INFO: dataset = mvtec
+25-12-29 17:03:36.847 - INFO: do_train = True
+25-12-29 17:03:36.847 - INFO: epoch = 100
+25-12-29 17:03:36.847 - INFO: exp_indx = 0
+25-12-29 17:03:36.847 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:03:36.847 - INFO: image_size = 512
+25-12-29 17:03:36.847 - INFO: is_proj = True
+25-12-29 17:03:36.847 - INFO: learning_rate = 0.0005
+25-12-29 17:03:36.848 - INFO: model = nepa_mamba_cuda
+25-12-29 17:03:36.848 - INFO: pred_next_n = 256
+25-12-29 17:03:36.848 - INFO: print_freq = 1
+25-12-29 17:03:36.848 - INFO: save_fig = False
+25-12-29 17:03:36.848 - INFO: save_path = ./workspace
+25-12-29 17:03:36.848 - INFO: valid_freq = 5
+25-12-29 17:03:36.848 - INFO: valid_path = -1
+25-12-29 17:03:36.848 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:05:08.555 - INFO: adapter = ['linear']
+25-12-29 17:05:08.555 - INFO: batch_size = 2
+25-12-29 17:05:08.555 - INFO: cal_pro = False
+25-12-29 17:05:08.555 - INFO: category = tile
+25-12-29 17:05:08.555 - INFO: ckt_path = 
+25-12-29 17:05:08.556 - INFO: compute_fps = False
+25-12-29 17:05:08.556 - INFO: dataset = mvtec
+25-12-29 17:05:08.556 - INFO: do_train = True
+25-12-29 17:05:08.556 - INFO: epoch = 100
+25-12-29 17:05:08.556 - INFO: exp_indx = 0
+25-12-29 17:05:08.556 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:05:08.556 - INFO: image_size = 512
+25-12-29 17:05:08.556 - INFO: is_proj = True
+25-12-29 17:05:08.556 - INFO: learning_rate = 0.0005
+25-12-29 17:05:08.556 - INFO: model = nepa_mamba_cuda
+25-12-29 17:05:08.556 - INFO: pred_next_n = 256
+25-12-29 17:05:08.556 - INFO: print_freq = 1
+25-12-29 17:05:08.556 - INFO: save_fig = False
+25-12-29 17:05:08.556 - INFO: save_path = ./workspace
+25-12-29 17:05:08.556 - INFO: valid_freq = 5
+25-12-29 17:05:08.557 - INFO: valid_path = -1
+25-12-29 17:05:08.557 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:06:24.925 - INFO: adapter = ['linear']
+25-12-29 17:06:24.925 - INFO: batch_size = 2
+25-12-29 17:06:24.925 - INFO: cal_pro = False
+25-12-29 17:06:24.925 - INFO: category = tile
+25-12-29 17:06:24.925 - INFO: ckt_path = 
+25-12-29 17:06:24.925 - INFO: compute_fps = False
+25-12-29 17:06:24.925 - INFO: dataset = mvtec
+25-12-29 17:06:24.925 - INFO: do_train = True
+25-12-29 17:06:24.925 - INFO: epoch = 100
+25-12-29 17:06:24.925 - INFO: exp_indx = 0
+25-12-29 17:06:24.926 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:06:24.926 - INFO: image_size = 512
+25-12-29 17:06:24.926 - INFO: is_proj = True
+25-12-29 17:06:24.926 - INFO: learning_rate = 0.0005
+25-12-29 17:06:24.926 - INFO: model = nepa_mamba_cuda
+25-12-29 17:06:24.926 - INFO: pred_next_n = 256
+25-12-29 17:06:24.926 - INFO: print_freq = 1
+25-12-29 17:06:24.926 - INFO: save_fig = False
+25-12-29 17:06:24.926 - INFO: save_path = ./workspace
+25-12-29 17:06:24.926 - INFO: valid_freq = 5
+25-12-29 17:06:24.926 - INFO: valid_path = -1
+25-12-29 17:06:24.926 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:09:11.630 - INFO: adapter = ['linear']
+25-12-29 17:09:11.630 - INFO: batch_size = 2
+25-12-29 17:09:11.630 - INFO: cal_pro = False
+25-12-29 17:09:11.630 - INFO: category = tile
+25-12-29 17:09:11.630 - INFO: ckt_path = 
+25-12-29 17:09:11.630 - INFO: compute_fps = False
+25-12-29 17:09:11.630 - INFO: dataset = mvtec
+25-12-29 17:09:11.630 - INFO: do_train = True
+25-12-29 17:09:11.630 - INFO: epoch = 100
+25-12-29 17:09:11.630 - INFO: exp_indx = 0
+25-12-29 17:09:11.630 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:09:11.631 - INFO: image_size = 512
+25-12-29 17:09:11.631 - INFO: is_proj = True
+25-12-29 17:09:11.631 - INFO: learning_rate = 0.0005
+25-12-29 17:09:11.631 - INFO: model = nepa_mamba_cuda
+25-12-29 17:09:11.631 - INFO: pred_next_n = 256
+25-12-29 17:09:11.631 - INFO: print_freq = 1
+25-12-29 17:09:11.631 - INFO: save_fig = False
+25-12-29 17:09:11.631 - INFO: save_path = ./workspace
+25-12-29 17:09:11.631 - INFO: valid_freq = 5
+25-12-29 17:09:11.631 - INFO: valid_path = -1
+25-12-29 17:09:11.631 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:12:46.454 - INFO: adapter = ['linear']
+25-12-29 17:12:46.454 - INFO: batch_size = 2
+25-12-29 17:12:46.454 - INFO: cal_pro = False
+25-12-29 17:12:46.454 - INFO: category = tile
+25-12-29 17:12:46.454 - INFO: ckt_path = 
+25-12-29 17:12:46.454 - INFO: compute_fps = False
+25-12-29 17:12:46.454 - INFO: dataset = mvtec
+25-12-29 17:12:46.454 - INFO: do_train = True
+25-12-29 17:12:46.454 - INFO: epoch = 100
+25-12-29 17:12:46.454 - INFO: exp_indx = 0
+25-12-29 17:12:46.454 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:12:46.455 - INFO: image_size = 512
+25-12-29 17:12:46.455 - INFO: is_proj = True
+25-12-29 17:12:46.455 - INFO: learning_rate = 0.0005
+25-12-29 17:12:46.455 - INFO: model = nepa_mamba_cuda
+25-12-29 17:12:46.455 - INFO: pred_next_n = 256
+25-12-29 17:12:46.455 - INFO: print_freq = 1
+25-12-29 17:12:46.455 - INFO: save_fig = False
+25-12-29 17:12:46.455 - INFO: save_path = ./workspace
+25-12-29 17:12:46.455 - INFO: valid_freq = 5
+25-12-29 17:12:46.455 - INFO: valid_path = -1
+25-12-29 17:12:46.455 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:15:25.790 - INFO: adapter = ['linear']
+25-12-29 17:15:25.791 - INFO: batch_size = 2
+25-12-29 17:15:25.791 - INFO: cal_pro = False
+25-12-29 17:15:25.791 - INFO: category = tile
+25-12-29 17:15:25.791 - INFO: ckt_path = 
+25-12-29 17:15:25.791 - INFO: compute_fps = False
+25-12-29 17:15:25.791 - INFO: dataset = mvtec
+25-12-29 17:15:25.791 - INFO: do_train = True
+25-12-29 17:15:25.791 - INFO: epoch = 100
+25-12-29 17:15:25.791 - INFO: exp_indx = 0
+25-12-29 17:15:25.791 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:15:25.791 - INFO: image_size = 512
+25-12-29 17:15:25.792 - INFO: is_proj = True
+25-12-29 17:15:25.792 - INFO: learning_rate = 0.0005
+25-12-29 17:15:25.792 - INFO: model = nepa_mamba_cuda
+25-12-29 17:15:25.792 - INFO: pred_next_n = 256
+25-12-29 17:15:25.792 - INFO: print_freq = 1
+25-12-29 17:15:25.792 - INFO: save_fig = False
+25-12-29 17:15:25.792 - INFO: save_path = ./workspace
+25-12-29 17:15:25.792 - INFO: valid_freq = 5
+25-12-29 17:15:25.792 - INFO: valid_path = -1
+25-12-29 17:15:25.792 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:17:51.280 - INFO: adapter = ['linear']
+25-12-29 17:17:51.281 - INFO: batch_size = 2
+25-12-29 17:17:51.283 - INFO: cal_pro = False
+25-12-29 17:17:51.283 - INFO: category = tile
+25-12-29 17:17:51.283 - INFO: ckt_path = 
+25-12-29 17:17:51.283 - INFO: compute_fps = False
+25-12-29 17:17:51.283 - INFO: dataset = mvtec
+25-12-29 17:17:51.283 - INFO: do_train = True
+25-12-29 17:17:51.283 - INFO: epoch = 100
+25-12-29 17:17:51.283 - INFO: exp_indx = 0
+25-12-29 17:17:51.283 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:17:51.283 - INFO: image_size = 512
+25-12-29 17:17:51.283 - INFO: is_proj = True
+25-12-29 17:17:51.283 - INFO: learning_rate = 0.0005
+25-12-29 17:17:51.283 - INFO: model = nepa_mamba_cuda
+25-12-29 17:17:51.284 - INFO: pred_next_n = 256
+25-12-29 17:17:51.284 - INFO: print_freq = 1
+25-12-29 17:17:51.284 - INFO: save_fig = False
+25-12-29 17:17:51.284 - INFO: save_path = ./workspace
+25-12-29 17:17:51.284 - INFO: valid_freq = 5
+25-12-29 17:17:51.284 - INFO: valid_path = -1
+25-12-29 17:17:51.284 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:17:55.403 - INFO: epoch [1/100], loss:0.0219
+25-12-29 17:17:58.644 - INFO: epoch [2/100], loss:0.0025
+25-12-29 17:18:01.847 - INFO: epoch [3/100], loss:0.0014
+25-12-29 17:18:05.157 - INFO: epoch [4/100], loss:0.0009
+25-12-29 17:18:08.425 - INFO: epoch [5/100], loss:0.0009
+25-12-29 17:18:08.425 - INFO: =============================Testing ====================================
+25-12-29 17:20:45.843 - INFO: adapter = ['linear']
+25-12-29 17:20:45.844 - INFO: batch_size = 2
+25-12-29 17:20:45.845 - INFO: cal_pro = False
+25-12-29 17:20:45.846 - INFO: category = tile
+25-12-29 17:20:45.846 - INFO: ckt_path = 
+25-12-29 17:20:45.846 - INFO: compute_fps = False
+25-12-29 17:20:45.846 - INFO: dataset = mvtec
+25-12-29 17:20:45.846 - INFO: do_train = True
+25-12-29 17:20:45.846 - INFO: epoch = 100
+25-12-29 17:20:45.846 - INFO: exp_indx = 0
+25-12-29 17:20:45.846 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:20:45.846 - INFO: image_size = 512
+25-12-29 17:20:45.846 - INFO: is_proj = True
+25-12-29 17:20:45.846 - INFO: learning_rate = 0.0005
+25-12-29 17:20:45.846 - INFO: model = nepa_mamba_cuda
+25-12-29 17:20:45.846 - INFO: pred_next_n = 256
+25-12-29 17:20:45.847 - INFO: print_freq = 1
+25-12-29 17:20:45.847 - INFO: save_fig = False
+25-12-29 17:20:45.847 - INFO: save_path = ./workspace
+25-12-29 17:20:45.847 - INFO: valid_freq = 5
+25-12-29 17:20:45.847 - INFO: valid_path = -1
+25-12-29 17:20:45.847 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:20:49.963 - INFO: epoch [1/100], loss:0.0219
+25-12-29 17:20:53.175 - INFO: epoch [2/100], loss:0.0025
+25-12-29 17:20:56.381 - INFO: epoch [3/100], loss:0.0014
+25-12-29 17:20:59.614 - INFO: epoch [4/100], loss:0.0009
+25-12-29 17:21:02.829 - INFO: epoch [5/100], loss:0.0009
+25-12-29 17:21:02.830 - INFO: =============================Testing ====================================
+25-12-29 17:22:22.541 - INFO: adapter = ['linear']
+25-12-29 17:22:22.541 - INFO: batch_size = 2
+25-12-29 17:22:22.541 - INFO: cal_pro = False
+25-12-29 17:22:22.541 - INFO: category = tile
+25-12-29 17:22:22.541 - INFO: ckt_path = 
+25-12-29 17:22:22.541 - INFO: compute_fps = False
+25-12-29 17:22:22.542 - INFO: dataset = mvtec
+25-12-29 17:22:22.542 - INFO: do_train = True
+25-12-29 17:22:22.542 - INFO: epoch = 100
+25-12-29 17:22:22.542 - INFO: exp_indx = 0
+25-12-29 17:22:22.542 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:22:22.542 - INFO: image_size = 512
+25-12-29 17:22:22.542 - INFO: is_proj = True
+25-12-29 17:22:22.542 - INFO: learning_rate = 0.0005
+25-12-29 17:22:22.542 - INFO: model = nepa_mamba_cuda
+25-12-29 17:22:22.542 - INFO: pred_next_n = 256
+25-12-29 17:22:22.542 - INFO: print_freq = 1
+25-12-29 17:22:22.542 - INFO: save_fig = False
+25-12-29 17:22:22.542 - INFO: save_path = ./workspace
+25-12-29 17:22:22.542 - INFO: valid_freq = 5
+25-12-29 17:22:22.542 - INFO: valid_path = -1
+25-12-29 17:22:22.543 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:22:26.665 - INFO: epoch [1/100], loss:0.0219
+25-12-29 17:22:29.843 - INFO: epoch [2/100], loss:0.0025
+25-12-29 17:22:33.011 - INFO: epoch [3/100], loss:0.0014
+25-12-29 17:22:36.210 - INFO: epoch [4/100], loss:0.0009
+25-12-29 17:22:39.403 - INFO: epoch [5/100], loss:0.0009
+25-12-29 17:22:39.404 - INFO: =============================Testing ====================================
+25-12-29 17:24:07.110 - INFO: adapter = ['linear']
+25-12-29 17:24:07.110 - INFO: batch_size = 2
+25-12-29 17:24:07.110 - INFO: cal_pro = False
+25-12-29 17:24:07.110 - INFO: category = tile
+25-12-29 17:24:07.110 - INFO: ckt_path = 
+25-12-29 17:24:07.110 - INFO: compute_fps = False
+25-12-29 17:24:07.110 - INFO: dataset = mvtec
+25-12-29 17:24:07.110 - INFO: do_train = True
+25-12-29 17:24:07.110 - INFO: epoch = 100
+25-12-29 17:24:07.111 - INFO: exp_indx = 0
+25-12-29 17:24:07.111 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:24:07.111 - INFO: image_size = 512
+25-12-29 17:24:07.111 - INFO: is_proj = True
+25-12-29 17:24:07.111 - INFO: learning_rate = 0.0005
+25-12-29 17:24:07.111 - INFO: model = nepa_mamba_cuda
+25-12-29 17:24:07.111 - INFO: pred_next_n = 256
+25-12-29 17:24:07.111 - INFO: print_freq = 1
+25-12-29 17:24:07.111 - INFO: save_fig = False
+25-12-29 17:24:07.111 - INFO: save_path = ./workspace
+25-12-29 17:24:07.111 - INFO: valid_freq = 5
+25-12-29 17:24:07.111 - INFO: valid_path = -1
+25-12-29 17:24:07.111 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:24:13.519 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:24:19.054 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:24:24.633 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:24:30.164 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:24:35.704 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:24:35.704 - INFO: =============================Testing ====================================
+25-12-29 17:26:30.866 - INFO: adapter = ['linear']
+25-12-29 17:26:30.866 - INFO: batch_size = 2
+25-12-29 17:26:30.866 - INFO: cal_pro = False
+25-12-29 17:26:30.866 - INFO: category = tile
+25-12-29 17:26:30.866 - INFO: ckt_path = 
+25-12-29 17:26:30.866 - INFO: compute_fps = False
+25-12-29 17:26:30.866 - INFO: dataset = mvtec
+25-12-29 17:26:30.866 - INFO: do_train = True
+25-12-29 17:26:30.866 - INFO: epoch = 100
+25-12-29 17:26:30.866 - INFO: exp_indx = 0
+25-12-29 17:26:30.867 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:26:30.867 - INFO: image_size = 512
+25-12-29 17:26:30.867 - INFO: is_proj = True
+25-12-29 17:26:30.867 - INFO: learning_rate = 0.0005
+25-12-29 17:26:30.867 - INFO: model = nepa_mamba_cuda
+25-12-29 17:26:30.867 - INFO: pred_next_n = 256
+25-12-29 17:26:30.867 - INFO: print_freq = 1
+25-12-29 17:26:30.867 - INFO: save_fig = False
+25-12-29 17:26:30.867 - INFO: save_path = ./workspace
+25-12-29 17:26:30.867 - INFO: valid_freq = 5
+25-12-29 17:26:30.867 - INFO: valid_path = -1
+25-12-29 17:26:30.867 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:26:37.331 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:26:42.844 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:26:48.386 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:26:53.915 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:26:59.422 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:26:59.423 - INFO: =============================Testing ====================================
+25-12-29 17:28:11.743 - INFO: adapter = ['linear']
+25-12-29 17:28:11.744 - INFO: batch_size = 2
+25-12-29 17:28:11.744 - INFO: cal_pro = False
+25-12-29 17:28:11.744 - INFO: category = tile
+25-12-29 17:28:11.744 - INFO: ckt_path = 
+25-12-29 17:28:11.744 - INFO: compute_fps = False
+25-12-29 17:28:11.744 - INFO: dataset = mvtec
+25-12-29 17:28:11.744 - INFO: do_train = True
+25-12-29 17:28:11.744 - INFO: epoch = 100
+25-12-29 17:28:11.744 - INFO: exp_indx = 0
+25-12-29 17:28:11.744 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:28:11.744 - INFO: image_size = 512
+25-12-29 17:28:11.744 - INFO: is_proj = True
+25-12-29 17:28:11.744 - INFO: learning_rate = 0.0005
+25-12-29 17:28:11.745 - INFO: model = nepa_mamba_cuda
+25-12-29 17:28:11.745 - INFO: pred_next_n = 256
+25-12-29 17:28:11.745 - INFO: print_freq = 1
+25-12-29 17:28:11.745 - INFO: save_fig = False
+25-12-29 17:28:11.745 - INFO: save_path = ./workspace
+25-12-29 17:28:11.745 - INFO: valid_freq = 5
+25-12-29 17:28:11.745 - INFO: valid_path = -1
+25-12-29 17:28:11.745 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:28:18.263 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:28:23.825 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:28:29.366 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:28:34.928 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:28:40.473 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:28:40.474 - INFO: =============================Testing ====================================
+25-12-29 17:29:04.574 - INFO: adapter = ['linear']
+25-12-29 17:29:04.574 - INFO: batch_size = 2
+25-12-29 17:29:04.574 - INFO: cal_pro = False
+25-12-29 17:29:04.575 - INFO: category = tile
+25-12-29 17:29:04.575 - INFO: ckt_path = 
+25-12-29 17:29:04.575 - INFO: compute_fps = False
+25-12-29 17:29:04.575 - INFO: dataset = mvtec
+25-12-29 17:29:04.575 - INFO: do_train = True
+25-12-29 17:29:04.575 - INFO: epoch = 100
+25-12-29 17:29:04.575 - INFO: exp_indx = 0
+25-12-29 17:29:04.575 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:29:04.575 - INFO: image_size = 512
+25-12-29 17:29:04.575 - INFO: is_proj = True
+25-12-29 17:29:04.575 - INFO: learning_rate = 0.0005
+25-12-29 17:29:04.575 - INFO: model = nepa_mamba_cuda
+25-12-29 17:29:04.575 - INFO: pred_next_n = 256
+25-12-29 17:29:04.575 - INFO: print_freq = 1
+25-12-29 17:29:04.575 - INFO: save_fig = False
+25-12-29 17:29:04.576 - INFO: save_path = ./workspace
+25-12-29 17:29:04.576 - INFO: valid_freq = 5
+25-12-29 17:29:04.576 - INFO: valid_path = -1
+25-12-29 17:29:04.576 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:29:11.045 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:29:16.551 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:29:22.081 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:29:27.649 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:29:33.174 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:29:33.174 - INFO: =============================Testing ====================================
+25-12-29 17:30:30.011 - INFO: adapter = ['linear']
+25-12-29 17:30:30.011 - INFO: batch_size = 2
+25-12-29 17:30:30.011 - INFO: cal_pro = False
+25-12-29 17:30:30.011 - INFO: category = tile
+25-12-29 17:30:30.011 - INFO: ckt_path = 
+25-12-29 17:30:30.011 - INFO: compute_fps = False
+25-12-29 17:30:30.011 - INFO: dataset = mvtec
+25-12-29 17:30:30.011 - INFO: do_train = True
+25-12-29 17:30:30.011 - INFO: epoch = 100
+25-12-29 17:30:30.011 - INFO: exp_indx = 0
+25-12-29 17:30:30.012 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:30:30.012 - INFO: image_size = 512
+25-12-29 17:30:30.012 - INFO: is_proj = True
+25-12-29 17:30:30.012 - INFO: learning_rate = 0.0005
+25-12-29 17:30:30.012 - INFO: model = nepa_mamba_cuda
+25-12-29 17:30:30.012 - INFO: pred_next_n = 256
+25-12-29 17:30:30.012 - INFO: print_freq = 1
+25-12-29 17:30:30.012 - INFO: save_fig = False
+25-12-29 17:30:30.012 - INFO: save_path = ./workspace
+25-12-29 17:30:30.012 - INFO: valid_freq = 5
+25-12-29 17:30:30.012 - INFO: valid_path = -1
+25-12-29 17:30:30.012 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:30:36.476 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:30:42.023 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:30:47.590 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:30:53.161 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:30:58.676 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:30:58.676 - INFO: =============================Testing ====================================
+25-12-29 17:32:13.837 - INFO: adapter = ['linear']
+25-12-29 17:32:13.837 - INFO: batch_size = 2
+25-12-29 17:32:13.837 - INFO: cal_pro = False
+25-12-29 17:32:13.837 - INFO: category = tile
+25-12-29 17:32:13.838 - INFO: ckt_path = 
+25-12-29 17:32:13.838 - INFO: compute_fps = False
+25-12-29 17:32:13.838 - INFO: dataset = mvtec
+25-12-29 17:32:13.838 - INFO: do_train = True
+25-12-29 17:32:13.838 - INFO: epoch = 100
+25-12-29 17:32:13.838 - INFO: exp_indx = 0
+25-12-29 17:32:13.838 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:32:13.838 - INFO: image_size = 512
+25-12-29 17:32:13.838 - INFO: is_proj = True
+25-12-29 17:32:13.838 - INFO: learning_rate = 0.0005
+25-12-29 17:32:13.838 - INFO: model = nepa_mamba_cuda
+25-12-29 17:32:13.838 - INFO: pred_next_n = 256
+25-12-29 17:32:13.838 - INFO: print_freq = 1
+25-12-29 17:32:13.838 - INFO: save_fig = False
+25-12-29 17:32:13.838 - INFO: save_path = ./workspace
+25-12-29 17:32:13.838 - INFO: valid_freq = 5
+25-12-29 17:32:13.839 - INFO: valid_path = -1
+25-12-29 17:32:13.839 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:32:20.363 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:32:25.944 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:32:31.492 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:32:37.041 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:32:42.597 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:32:42.597 - INFO: =============================Testing ====================================
+25-12-29 17:34:01.123 - INFO: adapter = ['linear']
+25-12-29 17:34:01.123 - INFO: batch_size = 2
+25-12-29 17:34:01.123 - INFO: cal_pro = False
+25-12-29 17:34:01.123 - INFO: category = tile
+25-12-29 17:34:01.123 - INFO: ckt_path = 
+25-12-29 17:34:01.123 - INFO: compute_fps = False
+25-12-29 17:34:01.123 - INFO: dataset = mvtec
+25-12-29 17:34:01.124 - INFO: do_train = True
+25-12-29 17:34:01.124 - INFO: epoch = 100
+25-12-29 17:34:01.124 - INFO: exp_indx = 0
+25-12-29 17:34:01.124 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:34:01.124 - INFO: image_size = 512
+25-12-29 17:34:01.124 - INFO: is_proj = True
+25-12-29 17:34:01.124 - INFO: learning_rate = 0.0005
+25-12-29 17:34:01.124 - INFO: model = nepa_mamba_cuda
+25-12-29 17:34:01.124 - INFO: pred_next_n = 256
+25-12-29 17:34:01.124 - INFO: print_freq = 1
+25-12-29 17:34:01.124 - INFO: save_fig = False
+25-12-29 17:34:01.124 - INFO: save_path = ./workspace
+25-12-29 17:34:01.124 - INFO: valid_freq = 5
+25-12-29 17:34:01.124 - INFO: valid_path = -1
+25-12-29 17:34:01.124 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:34:07.600 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:34:13.039 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:34:18.513 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:34:24.007 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:34:29.520 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:34:29.521 - INFO: =============================Testing ====================================
+25-12-29 17:34:34.252 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:37:10.932 - INFO: adapter = ['linear']
+25-12-29 17:37:10.933 - INFO: batch_size = 2
+25-12-29 17:37:10.933 - INFO: cal_pro = False
+25-12-29 17:37:10.933 - INFO: category = tile
+25-12-29 17:37:10.933 - INFO: ckt_path = 
+25-12-29 17:37:10.933 - INFO: compute_fps = False
+25-12-29 17:37:10.933 - INFO: dataset = mvtec
+25-12-29 17:37:10.933 - INFO: do_train = True
+25-12-29 17:37:10.933 - INFO: epoch = 100
+25-12-29 17:37:10.933 - INFO: exp_indx = 0
+25-12-29 17:37:10.933 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:37:10.933 - INFO: image_size = 512
+25-12-29 17:37:10.933 - INFO: is_proj = True
+25-12-29 17:37:10.933 - INFO: learning_rate = 0.0005
+25-12-29 17:37:10.933 - INFO: model = nepa_mamba_cuda
+25-12-29 17:37:10.934 - INFO: pred_next_n = 256
+25-12-29 17:37:10.934 - INFO: print_freq = 1
+25-12-29 17:37:10.934 - INFO: save_fig = False
+25-12-29 17:37:10.934 - INFO: save_path = ./workspace
+25-12-29 17:37:10.934 - INFO: valid_freq = 5
+25-12-29 17:37:10.934 - INFO: valid_path = -1
+25-12-29 17:37:10.934 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:37:17.258 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:37:22.736 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:37:28.182 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:37:33.642 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:37:39.101 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:37:39.101 - INFO: =============================Testing ====================================
+25-12-29 17:37:43.771 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:39:35.491 - INFO: adapter = ['linear']
+25-12-29 17:39:35.491 - INFO: batch_size = 2
+25-12-29 17:39:35.491 - INFO: cal_pro = False
+25-12-29 17:39:35.492 - INFO: category = tile
+25-12-29 17:39:35.492 - INFO: ckt_path = 
+25-12-29 17:39:35.492 - INFO: compute_fps = False
+25-12-29 17:39:35.492 - INFO: dataset = mvtec
+25-12-29 17:39:35.492 - INFO: do_train = True
+25-12-29 17:39:35.492 - INFO: epoch = 100
+25-12-29 17:39:35.492 - INFO: exp_indx = 0
+25-12-29 17:39:35.492 - INFO: hierarchies = [1, 2, 3]
+25-12-29 17:39:35.492 - INFO: image_size = 512
+25-12-29 17:39:35.492 - INFO: is_proj = True
+25-12-29 17:39:35.492 - INFO: learning_rate = 0.0005
+25-12-29 17:39:35.492 - INFO: model = nepa_mamba_cuda
+25-12-29 17:39:35.492 - INFO: pred_next_n = 256
+25-12-29 17:39:35.492 - INFO: print_freq = 1
+25-12-29 17:39:35.492 - INFO: save_fig = False
+25-12-29 17:39:35.492 - INFO: save_path = ./workspace
+25-12-29 17:39:35.493 - INFO: valid_freq = 5
+25-12-29 17:39:35.493 - INFO: valid_path = -1
+25-12-29 17:39:35.493 - INFO: Model name: nepa_mamba_cuda
+25-12-29 17:39:41.900 - INFO: epoch [1/100], loss:0.0203
+25-12-29 17:39:47.343 - INFO: epoch [2/100], loss:0.0020
+25-12-29 17:39:52.777 - INFO: epoch [3/100], loss:0.0011
+25-12-29 17:39:58.231 - INFO: epoch [4/100], loss:0.0008
+25-12-29 17:40:03.730 - INFO: epoch [5/100], loss:0.0007
+25-12-29 17:40:03.730 - INFO: =============================Testing ====================================
+25-12-29 17:40:08.426 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:40:08.426 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:40:13.924 - INFO: epoch [6/100], loss:0.0005
+25-12-29 17:40:19.385 - INFO: epoch [7/100], loss:0.0005
+25-12-29 17:40:24.816 - INFO: epoch [8/100], loss:0.0004
+25-12-29 17:40:30.232 - INFO: epoch [9/100], loss:0.0004
+25-12-29 17:40:35.685 - INFO: epoch [10/100], loss:0.0004
+25-12-29 17:40:35.685 - INFO: =============================Testing ====================================
+25-12-29 17:40:40.195 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:40:40.195 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:40:45.617 - INFO: epoch [11/100], loss:0.0003
+25-12-29 17:40:50.994 - INFO: epoch [12/100], loss:0.0003
+25-12-29 17:40:56.417 - INFO: epoch [13/100], loss:0.0003
+25-12-29 17:41:01.846 - INFO: epoch [14/100], loss:0.0003
+25-12-29 17:41:07.328 - INFO: epoch [15/100], loss:0.0003
+25-12-29 17:41:07.328 - INFO: =============================Testing ====================================
+25-12-29 17:41:11.957 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:41:11.957 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 17:41:17.397 - INFO: epoch [16/100], loss:0.0003
+25-12-29 17:41:22.924 - INFO: epoch [17/100], loss:0.0003
+25-12-29 17:41:28.740 - INFO: epoch [18/100], loss:0.0003
+25-12-29 21:00:36.633 - INFO: adapter = ['linear']
+25-12-29 21:00:36.634 - INFO: batch_size = 2
+25-12-29 21:00:36.634 - INFO: cal_pro = False
+25-12-29 21:00:36.634 - INFO: category = tile
+25-12-29 21:00:36.634 - INFO: ckt_path = 
+25-12-29 21:00:36.634 - INFO: compute_fps = False
+25-12-29 21:00:36.634 - INFO: dataset = mvtec
+25-12-29 21:00:36.634 - INFO: do_train = True
+25-12-29 21:00:36.634 - INFO: epoch = 100
+25-12-29 21:00:36.634 - INFO: exp_indx = 0
+25-12-29 21:00:36.635 - INFO: hierarchies = [1, 2, 3]
+25-12-29 21:00:36.635 - INFO: image_size = 512
+25-12-29 21:00:36.635 - INFO: is_proj = True
+25-12-29 21:00:36.635 - INFO: learning_rate = 0.0005
+25-12-29 21:00:36.635 - INFO: model = nepa_mamba_cuda
+25-12-29 21:00:36.635 - INFO: pred_next_n = 256
+25-12-29 21:00:36.635 - INFO: print_freq = 1
+25-12-29 21:00:36.635 - INFO: save_fig = False
+25-12-29 21:00:36.635 - INFO: save_path = ./workspace
+25-12-29 21:00:36.635 - INFO: valid_freq = 5
+25-12-29 21:00:36.635 - INFO: valid_path = -1
+25-12-29 21:00:36.635 - INFO: Model name: nepa_mamba_cuda
+25-12-29 21:00:43.131 - INFO: epoch [1/100], loss:0.0203
+25-12-29 21:00:48.676 - INFO: epoch [2/100], loss:0.0020
+25-12-29 21:00:54.190 - INFO: epoch [3/100], loss:0.0011
+25-12-29 21:00:59.749 - INFO: epoch [4/100], loss:0.0008
+25-12-29 21:01:05.224 - INFO: epoch [5/100], loss:0.0007
+25-12-29 21:01:05.224 - INFO: =============================Testing ====================================
+25-12-29 21:01:10.521 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:01:10.521 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:01:13.873 - INFO: epoch [6/100], loss:0.0005
+25-12-29 21:01:19.435 - INFO: epoch [7/100], loss:0.0005
+25-12-29 21:01:25.181 - INFO: epoch [8/100], loss:0.0004
+25-12-29 21:01:30.780 - INFO: epoch [9/100], loss:0.0004
+25-12-29 21:01:36.374 - INFO: epoch [10/100], loss:0.0004
+25-12-29 21:01:36.375 - INFO: =============================Testing ====================================
+25-12-29 21:01:41.202 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:01:41.202 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:01:46.937 - INFO: epoch [11/100], loss:0.0003
+25-12-29 21:01:52.424 - INFO: epoch [12/100], loss:0.0003
+25-12-29 21:01:58.019 - INFO: epoch [13/100], loss:0.0003
+25-12-29 21:02:03.638 - INFO: epoch [14/100], loss:0.0003
+25-12-29 21:02:09.140 - INFO: epoch [15/100], loss:0.0003
+25-12-29 21:02:09.141 - INFO: =============================Testing ====================================
+25-12-29 21:02:13.895 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:02:13.895 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:02:19.646 - INFO: epoch [16/100], loss:0.0003
+25-12-29 21:02:25.190 - INFO: epoch [17/100], loss:0.0003
+25-12-29 21:02:30.795 - INFO: epoch [18/100], loss:0.0003
+25-12-29 21:02:36.352 - INFO: epoch [19/100], loss:0.0002
+25-12-29 21:02:41.860 - INFO: epoch [20/100], loss:0.0002
+25-12-29 21:02:41.860 - INFO: =============================Testing ====================================
+25-12-29 21:02:46.608 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:02:46.608 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:02:52.146 - INFO: epoch [21/100], loss:0.0002
+25-12-29 21:02:57.679 - INFO: epoch [22/100], loss:0.0002
+25-12-29 21:03:03.203 - INFO: epoch [23/100], loss:0.0003
+25-12-29 21:03:08.766 - INFO: epoch [24/100], loss:0.0002
+25-12-29 21:03:14.230 - INFO: epoch [25/100], loss:0.0002
+25-12-29 21:03:14.230 - INFO: =============================Testing ====================================
+25-12-29 21:03:18.969 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:03:18.970 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:03:24.433 - INFO: epoch [26/100], loss:0.0002
+25-12-29 21:03:29.941 - INFO: epoch [27/100], loss:0.0002
+25-12-29 21:03:35.409 - INFO: epoch [28/100], loss:0.0002
+25-12-29 21:03:40.877 - INFO: epoch [29/100], loss:0.0460
+25-12-29 21:03:46.674 - INFO: epoch [30/100], loss:0.0083
+25-12-29 21:03:46.674 - INFO: =============================Testing ====================================
+25-12-29 21:03:51.433 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:03:51.433 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:03:56.984 - INFO: epoch [31/100], loss:0.0047
+25-12-29 21:04:02.689 - INFO: epoch [32/100], loss:0.0027
+25-12-29 21:04:08.228 - INFO: epoch [33/100], loss:0.0021
+25-12-29 21:04:13.904 - INFO: epoch [34/100], loss:0.0015
+25-12-29 21:04:19.532 - INFO: epoch [35/100], loss:0.0010
+25-12-29 21:04:19.533 - INFO: =============================Testing ====================================
+25-12-29 21:04:24.258 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:04:24.258 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:04:29.780 - INFO: epoch [36/100], loss:0.0009
+25-12-29 21:04:35.303 - INFO: epoch [37/100], loss:0.0007
+25-12-29 21:04:40.814 - INFO: epoch [38/100], loss:0.0005
+25-12-29 21:04:46.329 - INFO: epoch [39/100], loss:0.0005
+25-12-29 21:04:51.834 - INFO: epoch [40/100], loss:0.0004
+25-12-29 21:04:51.834 - INFO: =============================Testing ====================================
+25-12-29 21:04:56.565 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:04:56.565 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:05:02.103 - INFO: epoch [41/100], loss:0.0004
+25-12-29 21:05:07.634 - INFO: epoch [42/100], loss:0.0003
+25-12-29 21:05:13.152 - INFO: epoch [43/100], loss:0.0003
+25-12-29 21:05:18.664 - INFO: epoch [44/100], loss:0.0003
+25-12-29 21:05:24.154 - INFO: epoch [45/100], loss:0.0003
+25-12-29 21:05:24.155 - INFO: =============================Testing ====================================
+25-12-29 21:05:28.685 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:05:28.685 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:05:34.229 - INFO: epoch [46/100], loss:0.0003
+25-12-29 21:05:39.388 - INFO: epoch [47/100], loss:0.0003
+25-12-29 21:05:42.723 - INFO: epoch [48/100], loss:0.0002
+25-12-29 21:05:48.263 - INFO: epoch [49/100], loss:0.0002
+25-12-29 21:05:53.780 - INFO: epoch [50/100], loss:0.0002
+25-12-29 21:05:53.780 - INFO: =============================Testing ====================================
+25-12-29 21:05:59.977 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:05:59.977 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:06:05.481 - INFO: epoch [51/100], loss:0.0002
+25-12-29 21:06:11.144 - INFO: epoch [52/100], loss:0.0002
+25-12-29 21:06:16.931 - INFO: epoch [53/100], loss:0.0002
+25-12-29 21:06:22.428 - INFO: epoch [54/100], loss:0.0002
+25-12-29 21:06:28.150 - INFO: epoch [55/100], loss:0.0002
+25-12-29 21:06:28.150 - INFO: =============================Testing ====================================
+25-12-29 21:06:33.282 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:06:33.282 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:06:38.880 - INFO: epoch [56/100], loss:0.0002
+25-12-29 21:06:44.402 - INFO: epoch [57/100], loss:0.0002
+25-12-29 21:06:49.940 - INFO: epoch [58/100], loss:0.0002
+25-12-29 21:06:55.476 - INFO: epoch [59/100], loss:0.0002
+25-12-29 21:07:01.004 - INFO: epoch [60/100], loss:0.0002
+25-12-29 21:07:01.004 - INFO: =============================Testing ====================================
+25-12-29 21:07:05.757 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:07:05.758 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:07:11.345 - INFO: epoch [61/100], loss:0.0002
+25-12-29 21:07:16.874 - INFO: epoch [62/100], loss:0.0002
+25-12-29 21:07:22.418 - INFO: epoch [63/100], loss:0.0002
+25-12-29 21:07:27.951 - INFO: epoch [64/100], loss:0.0002
+25-12-29 21:07:33.501 - INFO: epoch [65/100], loss:0.0002
+25-12-29 21:07:33.501 - INFO: =============================Testing ====================================
+25-12-29 21:07:38.248 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:07:38.248 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:07:43.783 - INFO: epoch [66/100], loss:0.0002
+25-12-29 21:07:49.267 - INFO: epoch [67/100], loss:0.0002
+25-12-29 21:07:54.770 - INFO: epoch [68/100], loss:0.0002
+25-12-29 21:08:00.270 - INFO: epoch [69/100], loss:0.0002
+25-12-29 21:08:05.776 - INFO: epoch [70/100], loss:0.0002
+25-12-29 21:08:05.777 - INFO: =============================Testing ====================================
+25-12-29 21:08:10.405 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:08:10.406 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:08:16.073 - INFO: epoch [71/100], loss:0.0002
+25-12-29 21:08:21.915 - INFO: epoch [72/100], loss:0.0001
+25-12-29 21:08:27.448 - INFO: epoch [73/100], loss:0.0001
+25-12-29 21:08:33.070 - INFO: epoch [74/100], loss:0.0001
+25-12-29 21:08:38.735 - INFO: epoch [75/100], loss:0.0001
+25-12-29 21:08:38.735 - INFO: =============================Testing ====================================
+25-12-29 21:08:43.468 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:08:43.468 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:08:49.069 - INFO: epoch [76/100], loss:0.0001
+25-12-29 21:08:54.758 - INFO: epoch [77/100], loss:0.0001
+25-12-29 21:09:00.456 - INFO: epoch [78/100], loss:0.0001
+25-12-29 21:09:06.085 - INFO: epoch [79/100], loss:0.0001
+25-12-29 21:09:11.643 - INFO: epoch [80/100], loss:0.0001
+25-12-29 21:09:11.643 - INFO: =============================Testing ====================================
+25-12-29 21:09:16.334 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:09:16.334 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:09:21.850 - INFO: epoch [81/100], loss:0.0001
+25-12-29 21:09:27.361 - INFO: epoch [82/100], loss:0.0001
+25-12-29 21:09:32.885 - INFO: epoch [83/100], loss:0.0001
+25-12-29 21:09:38.420 - INFO: epoch [84/100], loss:0.0001
+25-12-29 21:09:43.946 - INFO: epoch [85/100], loss:0.0001
+25-12-29 21:09:43.947 - INFO: =============================Testing ====================================
+25-12-29 21:09:48.612 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:09:48.613 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:09:54.042 - INFO: epoch [86/100], loss:0.0001
+25-12-29 21:09:59.479 - INFO: epoch [87/100], loss:0.0001
+25-12-29 21:10:04.954 - INFO: epoch [88/100], loss:0.0001
+25-12-29 21:10:09.817 - INFO: epoch [89/100], loss:0.0001
+25-12-29 21:10:13.026 - INFO: epoch [90/100], loss:0.0001
+25-12-29 21:10:13.026 - INFO: =============================Testing ====================================
+25-12-29 21:10:18.337 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:10:18.337 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:10:23.818 - INFO: epoch [91/100], loss:0.0001
+25-12-29 21:10:29.294 - INFO: epoch [92/100], loss:0.0001
+25-12-29 21:10:34.979 - INFO: epoch [93/100], loss:0.0001
+25-12-29 21:10:40.378 - INFO: epoch [94/100], loss:0.0001
+25-12-29 21:10:45.984 - INFO: epoch [95/100], loss:0.0001
+25-12-29 21:10:45.984 - INFO: =============================Testing ====================================
+25-12-29 21:10:50.741 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:10:50.742 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:10:56.454 - INFO: epoch [96/100], loss:0.0001
+25-12-29 21:11:02.090 - INFO: epoch [97/100], loss:0.0001
+25-12-29 21:11:07.807 - INFO: epoch [98/100], loss:0.0001
+25-12-29 21:11:13.278 - INFO: epoch [99/100], loss:0.0001
+25-12-29 21:11:18.836 - INFO: epoch [100/100], loss:0.0001
+25-12-29 21:11:18.836 - INFO: =============================Testing ====================================
+25-12-29 21:11:23.481 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:11:23.481 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:56:35.929 - INFO: adapter = ['linear']
+25-12-29 21:56:35.929 - INFO: batch_size = 2
+25-12-29 21:56:35.930 - INFO: cal_pro = False
+25-12-29 21:56:35.930 - INFO: category = tile
+25-12-29 21:56:35.930 - INFO: ckt_path = 
+25-12-29 21:56:35.930 - INFO: compute_fps = False
+25-12-29 21:56:35.930 - INFO: dataset = mvtec
+25-12-29 21:56:35.930 - INFO: do_train = True
+25-12-29 21:56:35.930 - INFO: epoch = 100
+25-12-29 21:56:35.930 - INFO: exp_indx = 0
+25-12-29 21:56:35.930 - INFO: hierarchies = [1, 2, 3]
+25-12-29 21:56:35.930 - INFO: image_size = 512
+25-12-29 21:56:35.930 - INFO: is_proj = True
+25-12-29 21:56:35.930 - INFO: learning_rate = 0.0005
+25-12-29 21:56:35.931 - INFO: model = nepa_mamba_cuda
+25-12-29 21:56:35.931 - INFO: pred_next_n = 256
+25-12-29 21:56:35.931 - INFO: print_freq = 1
+25-12-29 21:56:35.931 - INFO: save_fig = False
+25-12-29 21:56:35.931 - INFO: save_path = ./workspace
+25-12-29 21:56:35.931 - INFO: valid_freq = 5
+25-12-29 21:56:35.931 - INFO: valid_path = -1
+25-12-29 21:56:35.931 - INFO: Model name: nepa_mamba_cuda
+25-12-29 21:56:42.370 - INFO: epoch [1/100], loss:0.0203
+25-12-29 21:56:47.816 - INFO: epoch [2/100], loss:0.0020
+25-12-29 21:56:53.327 - INFO: epoch [3/100], loss:0.0011
+25-12-29 21:56:58.841 - INFO: epoch [4/100], loss:0.0008
+25-12-29 21:57:04.378 - INFO: epoch [5/100], loss:0.0007
+25-12-29 21:57:04.378 - INFO: =============================Testing ====================================
+25-12-29 21:57:14.590 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:57:14.590 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:57:20.166 - INFO: epoch [6/100], loss:0.0005
+25-12-29 21:57:25.711 - INFO: epoch [7/100], loss:0.0005
+25-12-29 21:57:31.221 - INFO: epoch [8/100], loss:0.0004
+25-12-29 21:57:36.776 - INFO: epoch [9/100], loss:0.0004
+25-12-29 21:57:42.258 - INFO: epoch [10/100], loss:0.0004
+25-12-29 21:57:42.258 - INFO: =============================Testing ====================================
+25-12-29 21:57:52.016 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:57:52.017 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:57:57.575 - INFO: epoch [11/100], loss:0.0003
+25-12-29 21:58:03.088 - INFO: epoch [12/100], loss:0.0003
+25-12-29 21:58:08.660 - INFO: epoch [13/100], loss:0.0003
+25-12-29 21:58:14.190 - INFO: epoch [14/100], loss:0.0003
+25-12-29 21:58:19.704 - INFO: epoch [15/100], loss:0.0003
+25-12-29 21:58:19.704 - INFO: =============================Testing ====================================
+25-12-29 21:58:28.888 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:58:28.888 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:58:33.072 - INFO: epoch [16/100], loss:0.0003
+25-12-29 21:58:38.601 - INFO: epoch [17/100], loss:0.0003
+25-12-29 21:58:44.108 - INFO: epoch [18/100], loss:0.0003
+25-12-29 21:58:49.599 - INFO: epoch [19/100], loss:0.0002
+25-12-29 21:58:55.140 - INFO: epoch [20/100], loss:0.0002
+25-12-29 21:58:55.140 - INFO: =============================Testing ====================================
+25-12-29 21:59:04.398 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:59:04.398 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:59:09.937 - INFO: epoch [21/100], loss:0.0003
+25-12-29 21:59:15.480 - INFO: epoch [22/100], loss:0.0003
+25-12-29 21:59:21.002 - INFO: epoch [23/100], loss:0.0003
+25-12-29 21:59:26.520 - INFO: epoch [24/100], loss:0.0002
+25-12-29 21:59:32.024 - INFO: epoch [25/100], loss:0.0002
+25-12-29 21:59:32.024 - INFO: =============================Testing ====================================
+25-12-29 21:59:41.350 - INFO:         val_set 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:59:41.350 - INFO:         Average 		I-Auroc:0.00 	I-F1:0.00 	I-AP:0.00 	P-Auroc:0.00 	P-F1:0.00 	P-AP:0.00 	PRO:0.00 	max-IoU:0.00
+25-12-29 21:59:46.852 - INFO: epoch [26/100], loss:0.0002
+25-12-29 21:59:52.375 - INFO: epoch [27/100], loss:0.0002

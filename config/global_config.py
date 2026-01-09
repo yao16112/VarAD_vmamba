@@ -1,0 +1,1 @@
+DATA_ROOT = '/new_mnt_2/ck/Dinomaly/datasets/MVTecAD'
