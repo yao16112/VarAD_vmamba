@@ -88,12 +88,27 @@ class AnomalyMamba(nn.Module):
         else:
             self.tokenizer = VisionTokenizer(backbone=backbone, hierarchies=hierarchies,
                                              norm=norm, is_proj=is_proj, image_size=image_size)
-
+            
+        if torch.cuda.is_available():
+            self.tokenizer = self.tokenizer.cuda()
+            if cache_data is not None:
+                cache_data = cache_data.cuda()
+            else:
+                # 生成虚拟数据
+                cache_data = torch.randn(1, 3, image_size, image_size).cuda()
+        
         # 获取各层特征维度
         dims = self.tokenizer.target_dimension
-        # 预运行一次以初始化尺寸
-        x = self.tokenizer(cache_data)
 
+        # ============================================================
+        # ====== 修复步骤 2: 开启 Autocast (混合精度) 以满足 xFormers ======
+        # ============================================================
+        # xFormers 必须在 fp16/bf16 下运行，否则报错
+        with torch.no_grad():
+            # 检测是否支持 bfloat16 (RTX 6000 Ada 支持)，否则用 float16
+            amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            with torch.autocast(device_type="cuda", dtype=amp_dtype):
+                x = self.tokenizer(cache_data)
         # ========== 修改：初始化 VSSM ==========
         self.vssm = nn.ModuleList()
         n_blocks = 1

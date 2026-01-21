@@ -28,52 +28,61 @@ except:
     pass
 
 try:
-    "sscore acts the same as mamba_ssm"
-    import selective_scan_cuda_core
-except Exception as e:
-    print(e, flush=True)
-    "you should install mamba_ssm to use this"
-    SSMODE = "mamba_ssm"
-    import selective_scan_cuda
-    # from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, selective_scan_ref
+    # 优先尝试加载你环境里真实存在的包，并重命名为代码通用的名字
+    import selective_scan_cuda_oflex as selective_scan_cuda
+except ImportError:
+    try:
+        # 保持原有的逻辑作为备份 (虽然大概率用不上)
+        import selective_scan_cuda_core as selective_scan_cuda
+    except ImportError:
+        # 最后尝试原版名字
+        import selective_scan_cuda
 
 
 import torch
 import math
-import selective_scan_cuda
 
 # --- 这是一个参数适配器 ---
 # --- 这是一个参数适配器 ---
 class SelectiveScanCudaOFlexWrapper:
     @staticmethod
-    def fwd(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=None, oflex=None):
-        # 原始代码传来了 nrows 和 oflex，但我们安装的标准库不支持，且通常不需要 z 参数
-        # 这里我们将参数重新排列,适配标准库的签名：
-        # fwd(u, delta, A, B, C, D, z, delta_bias, delta_softplus)
-        return selective_scan_cuda.fwd(u, delta, A, B, C, D, None, delta_bias, delta_softplus)
+    def fwd(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=False, nrows=1, oflex=True):
+        # 1. 包装类不需要 ctx，也不需要 save_for_backward（那是 Autograd 层做的事）
+        
+        # 2. 手动处理 delta_bias
+        # 因为某些版本的 CUDA 核心不支持在 fwd 中直接传 bias，需提前加到 delta 上
+        if delta_bias is not None:
+            delta = delta + delta_bias.unsqueeze(0).unsqueeze(-1)
+
+        # 3. 调用 CUDA fwd
+        # 常见签名: (u, delta, A, B, C, D, z, delta_softplus, nrows, oflex)
+        # z 通常传 None
+        return selective_scan_cuda.fwd(u, delta, A, B, C, D, None, delta_softplus, nrows, oflex)
 
     @staticmethod
-    def bwd(u, delta, A, B, C, D, delta_bias, dout, x, delta_softplus, backnrows):
-        # SelectiveScanOflex.backward 传来 11 个参数:
-        # (u, delta, A, B, C, D, delta_bias, dout, x, delta_softplus, backnrows)
-        # 但 selective_scan_cuda.bwd 需要 14 个参数:
-        # (u, delta, A, B, C, D, z, delta_bias, dout, x, dz, out_z, delta_softplus, reentrant)
-        # 我们需要插入缺失的 z 相关参数
+    def bwd(u, delta, A, B, C, D, delta_bias, dy, z, delta_softplus, backnrows):
+        # 1. 调用 CUDA bwd
+        # 严格遵守报错提示的 11 个参数签名:
+        # (arg0: u, arg1: delta, arg2: A, arg3: B, arg4: C, arg5: D, 
+        #  arg6: delta_bias, arg7: dy, arg8: z, arg9: delta_softplus, arg10: backnrows)
+        
         return selective_scan_cuda.bwd(
-            u, delta, A, B, C, D,
-            None,        # z: 不使用
-            delta_bias,
-            dout, x,
-            None,        # dz: 不使用
-            None,        # out_z: 不使用
-            delta_softplus,
-            False        # reentrant: 标准值
+            u, 
+            delta, 
+            A, 
+            B, 
+            C, 
+            D, 
+            delta_bias, 
+            dy, 
+            z, 
+            delta_softplus, 
+            int(backnrows) # 必须确保是 int
         )
 
 # 实例化这个适配器，假装它是 selective_scan_cuda_oflex
 selective_scan_cuda_oflex = SelectiveScanCudaOFlexWrapper()
 # ------------------------
-
 
 
 # import vssm_cross_scan_cuda
@@ -500,7 +509,31 @@ def selective_scan(
             else:
                 backnrows = 1
 
-    def selective_scan(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=True):
+    def selective_scan(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=True, nrows=1, backnrows=1, ssoflex=True):
+        # ============================================================
+        # [终极修复] 强制对齐所有关键输入的数据类型 (放在函数最开头!)
+        # ============================================================
+        if isinstance(u, torch.Tensor):
+            target_dtype = u.dtype
+            
+            # 1. 强制对齐 delta (报错的主因)
+            if isinstance(delta, torch.Tensor) and delta.dtype != target_dtype:
+                delta = delta.to(target_dtype)
+            
+            # 2. 强制对齐 B 和 C (潜在隐患)
+            if isinstance(B, torch.Tensor) and B.dtype != target_dtype:
+                B = B.to(target_dtype)
+            if isinstance(C, torch.Tensor) and C.dtype != target_dtype:
+                C = C.to(target_dtype)
+            
+            # 3. 强制对齐 delta_bias (如果有)
+            if isinstance(delta_bias, torch.Tensor) and delta_bias.dtype != target_dtype:
+                delta_bias = delta_bias.to(target_dtype)
+
+            # 4. 强制对齐 D (如果有)
+            if isinstance(D, torch.Tensor) and D.dtype != target_dtype:
+                D = D.to(target_dtype)
+        
         return SelectiveScan.apply(u, delta, A, B, C, D, delta_bias, delta_softplus, nrows, backnrows, ssoflex)
 
     xs = x
@@ -523,6 +556,16 @@ def selective_scan(
         dts = dts.to(torch.float)
         Bs = Bs.to(torch.float)
         Cs = Cs.to(torch.float)
+    # 在调用 selective_scan 之前,确保所有参数都是 float32
+    if force_fp32 or True:  # 强制启用
+        xs = xs.to(torch.float32)
+        dts = dts.to(torch.float32)
+        Bs = Bs.to(torch.float32)
+        Cs = Cs.to(torch.float32)
+        # 关键!
+        As = As.to(torch.float32)
+        Ds = Ds.to(torch.float32) 
+        delta_bias = delta_bias.to(torch.float32)
 
     y: torch.Tensor = selective_scan(
         xs, dts, As, Bs, Cs, Ds, delta_bias, delta_softplus

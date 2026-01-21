@@ -1,10 +1,46 @@
-# global
-**/__pycache__
-**/_ignore
-**/.dist_test
-**/.pytest_cache
-**/*.egg-info
-**/*.TAG
-**/dist
-**/*.so
-*/*.idea
+# --- 基础配置 ---
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+
+# --- 数据集 (之前加过的) ---
+datasets/
+data/
+
+# --- 核心：忽略所有训练产物 ---
+# 截图显示你的 csv, logs, models, tensorboard 都在 workspace 目录下
+# 直接忽略整个 workspace 文件夹是最干净的做法
+workspace/
+
+# --- 以防万一，忽略特定格式的大文件 ---
+# 模型权重文件
+*.pth
+*.pt
+*.ckpt
+*.pkl
+
+# Tensorboard 日志
+*.tfevents*
+
+# 普通日志和结果
+*.log
+*.csv
+events.out*
+results/
+# 忽略所有图片
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.txt
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略数据集文件夹 (假设你的图片都在 datasets 目录下，如果没有这个目录可忽略此行)
+datasets/
+results/
+
+# 忽略 VS Code 配置
+.vscode/

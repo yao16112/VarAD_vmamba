@@ -14,9 +14,11 @@ MVTEC_CLS_NAMES = [
     'tile', 'toothbrush', 'transistor', 'wood', 'zipper', 'custom'
 
 ]
+
+
 from config import DATA_ROOT
 
-MVTEC_ROOT = '/new_mnt_2/ck/Dinomaly/datasets/MVTecAD'  # <--- CHANGE THIS
+MVTEC_ROOT = '/opt/data/private/MVTecAD'  # <--- CHANGE THIS
 
 
 class MVTecDataset(BaseDataset):

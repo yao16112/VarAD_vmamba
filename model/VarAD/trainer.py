@@ -151,11 +151,16 @@ class AnomalyMambaTrainer(nn.Module):
             data = items['img']
             data = data.to(self.device)
 
-            # 前向传播（自动适配两种模式）
-            outputs = self.model(data)
-
-            # 计算损失（自动适配两种模式）
-            loss = self.model.cal_loss(outputs)
+            # ============================================================
+            # [关键修复] 开启 bfloat16 混合精度
+            # xFormers 需要 float16/bfloat16 才能运行，否则会报 NotImplementedError
+            # RTX 6000 Ada 完美支持 bfloat16，不需要 GradScaler
+            # ============================================================
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                # 前向传播
+                outputs = self.model(data)
+                # 计算损失
+                loss = self.model.cal_loss(outputs)
 
             self.optimizer.zero_grad()
             loss.backward()
@@ -244,17 +249,23 @@ class AnomalyMambaTrainer(nn.Module):
             results['cls_names'].extend(cls_name)
 
             # ========== 推理（自动适配两种模式）==========
-            outputs = self.model(image)
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                outputs = self.model(image)
+                anomaly_map = self.model.cal_am(outputs)
 
-            # 生成异常图（自动适配两种模式）
-            anomaly_map = self.model.cal_am(outputs)
+            # [注意] 如果 anomaly_map 是 Tensor，需要转回 CPU float32
+            # 你的 cal_am 似乎已经处理了，但为了保险：
+            if isinstance(anomaly_map, torch.Tensor):
+                anomaly_map = anomaly_map.float().cpu().numpy()
+            elif isinstance(anomaly_map, list) and len(anomaly_map) > 0 and isinstance(anomaly_map[0], torch.Tensor):
+                # 如果是 Tensor 列表，确保转为 numpy
+                anomaly_map = [am.float().cpu().numpy() for am in anomaly_map]
 
             anomaly_score = [np.max(s) for s in anomaly_map]
 
             for _anomaly_map, _anomaly_score in zip(anomaly_map, anomaly_score):
                 results['anomaly_maps'].append(_anomaly_map)
                 results['anomaly_scores'].append(_anomaly_score)
-
         # visualization
         if save_fig:
             print('saving fig.....')

@@ -12,7 +12,7 @@ from tool import save_metric, setup_seed, Logger, log_metrics
 
 
 setup_seed(111)
-
+torch.set_float32_matmul_precision('high')
 
 def train(args):
     # Configurations
